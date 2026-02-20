@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary-gold: #d1b05c;
+  --color-dark-bg: #1a2e2e;
+  --color-darker-bg: #0f1c1c;
+  --color-light-text: #f8fafc;
+  --color-muted-text: #cbd5e1;
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased bg-darker-bg text-light-text leading-tight overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer components {
+
+  /* Increased max-width for "less centralized" feel */
+  .container-custom {
+    @apply max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center px-8 py-3.5 bg-primary-gold text-darker-bg font-bold rounded-sm transition-all duration-300 hover:brightness-110 uppercase text-[10px] tracking-[0.2em];
+  }
+
+  .btn-outline-white {
+    @apply inline-flex items-center justify-center px-8 py-3.5 border border-white/30 text-white font-bold rounded-sm transition-all duration-300 hover:bg-white/10 uppercase text-[10px] tracking-[0.2em];
+  }
+
+  /* Reduced vertical spacing */
+  .section-spacing {
+    @apply py-16 md:py-24;
+  }
+}
