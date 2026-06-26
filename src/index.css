@@ -1,51 +1,70 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-primary-gold: #d1b05c;
-  --color-dark-bg: #1a2e2e;
-  --color-darker-bg: #0f1c1c;
-  --color-light-text: #f8fafc;
-  --color-muted-text: #cbd5e1;
+  --color-primary-gold: #d4a74a;
+  --color-primary-dark-teal: #0a2d2d;
+  --color-dark-bg: #112121;
+  --color-darker-bg: #0b1414;
+  --color-light-bg: #fdfdfb;
+  --color-light-text: #fdfdfb;
+  --color-muted-text: #cbd5e1; /* Even lighter for maximum contrast on dark backgrounds */
 
-  --font-serif: "Playfair Display", serif;
-  --font-sans: "Inter", sans-serif;
+  --font-serif: "Marcellus", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  
+  --shadow-premium: 0 20px 50px rgba(0, 0, 0, 0.3);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --animate-gradient-shift: gradient-shift 6s ease infinite;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    @apply antialiased selection:bg-primary-gold/30 selection:text-white;
   }
 
   body {
-    @apply font-sans antialiased bg-darker-bg text-light-text leading-tight overflow-x-hidden;
+    @apply font-sans bg-darker-bg text-light-text leading-relaxed overflow-x-hidden;
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-serif tracking-tight;
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight text-white leading-[1.1];
   }
 }
 
 @layer components {
+  .label-gold {
+    @apply text-xs md:text-sm font-bold uppercase tracking-[0.3em] text-primary-gold/90 mb-6 block;
+  }
 
-  /* Increased max-width for "less centralized" feel */
   .container-custom {
-    @apply max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20;
+    @apply max-w-[1440px] mx-auto px-6 md:px-16 lg:px-24;
+  }
+
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-md border border-white/10 shadow-glass;
   }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center px-8 py-3.5 bg-primary-gold text-darker-bg font-bold rounded-sm transition-all duration-300 hover:brightness-110 uppercase text-[10px] tracking-[0.2em];
+    @apply relative overflow-hidden inline-flex items-center justify-center px-10 py-4 bg-primary-gold text-darker-bg font-bold tracking-[0.15em] uppercase text-[10px] transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,167,74,0.3)] hover:-translate-y-0.5 active:translate-y-0;
   }
 
-  .btn-outline-white {
-    @apply inline-flex items-center justify-center px-8 py-3.5 border border-white/30 text-white font-bold rounded-sm transition-all duration-300 hover:bg-white/10 uppercase text-[10px] tracking-[0.2em];
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-10 py-4 border border-white/20 text-white font-bold tracking-[0.15em] uppercase text-[10px] transition-all duration-500 hover:bg-white/5 hover:border-white/40;
   }
 
-  /* Reduced vertical spacing */
   .section-spacing {
-    @apply py-16 md:py-24;
+    @apply py-24 md:py-32 lg:py-40;
   }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-primary-gold to-white bg-[length:200%_auto] animate-gradient-shift;
+  }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
 }

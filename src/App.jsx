@@ -7,23 +7,50 @@ import Specialties from './components/Specialties';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
+import { motion, useScroll, useSpring } from 'framer-motion';
+
+const ScrollProgress = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
+  return (
+    <motion.div
+      className="fixed top-0 left-0 right-0 h-1 bg-primary-gold z-[100] origin-left"
+      style={{ scaleX }}
+    />
+  );
+};
+
 const FloatingWhatsApp = () => {
   return (
-    <a
+    <motion.a
       href="https://wa.me/5511983308388?text=Olá Patricia, gostaria de agendar uma consulta."
       target="_blank"
       rel="noreferrer"
-      className="fixed bottom-8 right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center justify-center animate-bounce"
+      initial={{ opacity: 0, scale: 0 }}
+      animate={{ opacity: 1, scale: 1 }}
+      whileHover={{ scale: 1.1 }}
+      whileTap={{ scale: 0.9 }}
+      className="fixed bottom-8 right-8 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-premium flex items-center justify-center"
       aria-label="Contato via WhatsApp"
     >
-      <MessageSquare size={32} />
-    </a>
+      <MessageSquare size={24} />
+      <span className="absolute -top-1 -right-1 flex h-3 w-3">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+        <span className="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+      </span>
+    </motion.a>
   );
 };
 
 function App() {
   return (
-    <div className="App selection:bg-teal/30 selection:text-dark-purple">
+    <div className="App selection:bg-primary-gold/30 selection:text-white">
+      <ScrollProgress />
       <Header />
       <main>
         <Hero />
